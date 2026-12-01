@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d2b3e">
+<title>ScamGuard: is this call a scam?</title>
+<style>
+
+:root {
+  --bg: #090d18;
+  --surface: #111827;
+  --surface2: #172235;
+  --ink: #edf2ff;
+  --muted: #8996ad;
+  --line: #26334a;
+  --calm: #43dfb0;
+  --warn: #ffbd59;
+  --bad: #ff647c;
+  --focus: #9b8cff;
+  --calm-bg: #102d2b;
+  --warn-bg: #352817;
+  --bad-bg: #351c29;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% -15%, #29245a 0%, transparent 48%),
+    var(--bg);
+  color: var(--ink);
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 100vh;
+}
+main { max-width: 620px; margin: auto; padding: 20px 22px 70px; }
+.top {
+  max-width: 620px;
+  margin: auto;
+  padding: 24px 22px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.brand { display:flex; align-items:center; gap:12px; font-size:21px; font-weight:800; letter-spacing:-.7px; }
+.mark {
+  width:36px; height:36px; border-radius:12px;
+  background:linear-gradient(135deg,#a78bfa,#6554e8);
+  box-shadow:0 0 24px #8067ff55;
+  position:relative;
+}
+.mark:after { content:""; position:absolute; inset:9px 11px 7px; border:2px solid white; border-radius:8px 8px 10px 10px; }
+.seg { display:flex; gap:3px; padding:4px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+.seg button {
+  border:0; border-radius:8px; padding:8px 11px;
+  background:transparent; color:var(--muted);
+  font:inherit; font-size:12px; font-weight:700; cursor:pointer;
+}
+.seg button[aria-pressed=true] { background:#34305b; color:#d8ceff; }
+h1 { font-size:clamp(30px,7vw,42px); line-height:1.13; letter-spacing:-1.7px; font-weight:850; margin:25px 0 9px; }
+h2 { font-size:19px; letter-spacing:-.4px; margin:0 0 12px; }
+p { margin:7px 0; }
+.muted { color:var(--muted); font-size:13px; }
+:focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
+#status {
+  margin:26px 0 22px; padding:34px 22px;
+  border:1px solid #34415a; border-radius:24px;
+  background:linear-gradient(145deg,#18243a,#111827 70%);
+  text-align:center;
+  box-shadow:0 18px 55px #0005,inset 0 1px #ffffff0a;
+  transition:.25s;
+}
+#status .icon {
+  width:76px; height:76px; margin:0 auto 17px;
+  border-radius:24px; display:grid; place-items:center;
+  font-size:38px; background:#29264a;
+  box-shadow:0 0 35px #8b75ff20;
+}
+#status h2 { font-size:25px; margin:5px 0; }
+#status p { max-width:34ch; margin:8px auto 0; color:#aab6ca; }
+#status.none { border-color:#247c69; background:linear-gradient(145deg,#12332f,#111c29); }
+#status.none .icon { background:#174b40; }
+#status.suspicious { border-color:#9c7135; background:linear-gradient(145deg,#382b1b,#171c29); }
+#status.suspicious .icon { background:#4b351d; }
+#status.scam { border-color:#a73d59; background:linear-gradient(145deg,#421e32,#1d192b); animation:alarm 1.2s ease-in-out 3; }
+#status.scam .icon { background:#61263d; }
+#status.scam h2 { color:var(--bad); }
+#status.unclear { border-style:dashed; border-color:#69758c; }
+@keyframes alarm { 50% { box-shadow:0 0 0 8px #ff647c20,0 18px 55px #0005; } }
+.controls { display:grid; gap:13px; }
+.consent {
+  display:flex; gap:12px; align-items:flex-start;
+  padding:16px; border:1px solid var(--line);
+  border-radius:16px; background:var(--surface);
+  color:#c6d0e2; font-size:13px;
+}
+.consent input,.mini input { width:19px; height:19px; flex:none; accent-color:#9b8cff; }
+#start {
+  width:100%; min-height:65px; border:0; border-radius:16px;
+  background:linear-gradient(110deg,#7963f3,#a16bf4);
+  color:white; font:inherit; font-size:17px; font-weight:800;
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  gap:12px; box-shadow:0 8px 30px #8067ff35; transition:.2s;
+}
+#start:hover:not(:disabled) { transform:translateY(-2px); filter:brightness(1.12); }
+#start::before { content:""; width:10px; height:10px; border-radius:50%; background:#7fffe0; box-shadow:0 0 12px #7fffe0; }
+#start.live { background:linear-gradient(110deg,#e74669,#ff647c); animation:ring 1.6s infinite; }
+#start.live::before { background:white; border-radius:3px; box-shadow:none; }
+#start:disabled { opacity:.4; cursor:not-allowed; }
+@keyframes ring { 100% { box-shadow:0 0 0 15px #ff647c00; } }
+.mini { display:flex; gap:10px; align-items:center; color:var(--muted); font-size:13px; }
+#micMsg { min-height:1.4em; text-align:center; color:var(--muted); font-size:13px; }
+.limit {
+  display:flex; gap:12px; margin:20px 0 28px; padding:15px;
+  border:1px solid #70542c; background:#292317;
+  border-radius:15px; font-size:13px; line-height:1.7; color:#f1c77e;
+}
+.limit:before { content:"ⓘ"; font-size:19px; flex:none; }
+.heard,.ask,details.fold {
+  margin:22px 0; padding:21px;
+  background:linear-gradient(145deg,#151f31,#111827);
+  border:1px solid var(--line); border-radius:19px;
+  box-shadow:0 12px 35px #0002;
+}
+#transcript {
+  min-height:55px; white-space:pre-wrap; font-size:14px;
+  color:#c5d0e3; line-height:1.8; padding:15px;
+  background:#0b1220; border:1px solid #202d43; border-radius:12px;
+}
+#langBadge { color:#c8baff; font-weight:700; }
+#signals { list-style:none; padding:0; margin:15px 0 0; }
+#signals li {
+  margin:10px 0; padding:13px 15px;
+  background:#192438; border:1px solid #29364c;
+  border-radius:12px; font-size:13px;
+}
+.tag { display:inline-block; font-size:10px; font-weight:800; padding:3px 9px; border-radius:20px; border:1px solid currentColor; margin-right:8px; }
+q { display:block; color:var(--muted); font-size:12px; margin-top:7px; }
+button { font:inherit; }
+.btn,.ask button,.fold button {
+  font-size:13px; font-weight:700; min-height:46px;
+  padding:11px 15px; border-radius:12px;
+  border:1px solid #35435c; background:#202c41;
+  color:#e1e8f6; cursor:pointer; flex:1 1 150px; transition:.2s;
+}
+.btn:hover,.ask button:hover,.fold button:hover { background:#303d58; border-color:#8270d9; }
+.row { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+#askVoice { background:#285e58; border-color:#368d7d; color:#baffeb; }
+#notify { background:#6554d8; border-color:#6554d8; color:white; }
+#answer { font-size:14px; line-height:1.8; padding:10px 2px; color:#d2dced; }
+details.fold { padding:5px 16px 17px; }
+details.fold summary {
+  cursor:pointer; font-weight:750; font-size:15px;
+  padding:15px 2px; list-style:none;
+  display:flex; justify-content:space-between; align-items:center;
+}
+details.fold summary::-webkit-details-marker { display:none; }
+details.fold summary:after { content:"+"; font-size:22px; color:#a995ff; }
+details.fold[open] summary:after { content:"−"; }
+textarea {
+  width:100%; min-height:115px; font:inherit; font-size:14px;
+  padding:14px; border:1px solid #35435c; border-radius:13px;
+  background:#0b1220; color:var(--ink); resize:vertical;
+}
+textarea:focus { border-color:#9b8cff; outline:none; }
+#paste { margin-top:8px; }
+.fold .chip { flex:1 1 145px; min-height:55px; font-size:13px; border-style:dashed; background:#172235; }
+@media(max-width:480px) {
+  main { padding:14px 16px 50px; }
+  .top { padding:18px 16px 10px; }
+  #status { padding:28px 17px; }
+  .heard,.ask,details.fold { padding:17px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true"></span>ScamGuard</div>
+  <div class="seg" role="group" aria-label="Language">
+    <button type="button" data-l="hi" aria-pressed="true">हिन्दी</button>
+    <button type="button" data-l="gu" aria-pressed="false">ગુજરાતી</button>
+    <button type="button" data-l="en" aria-pressed="false">English</button>
+  </div>
+  <select id="lang" hidden><option value="hi">हिन्दी</option><option value="gu">ગુજરાતી</option><option value="en">English</option></select>
+</header>
+<main>
+  <h1 id="title">Is this call a scam?</h1>
+  <p class="muted" id="sub">Put the call on speakerphone, then press Start.</p>
+
+  <section id="status" class="idle" role="status" aria-live="assertive">
+    <div class="icon" id="icon">🎧</div>
+    <h2 id="headline">Ready when you are</h2>
+    <p id="action">Agree below, then press Start.</p>
+  </section>
+
+  <div class="controls">
+    <label class="consent"><input type="checkbox" id="consent"><span id="consentText">I agree to let this app listen to and analyse the audio I choose. Nothing is saved.</span></label>
+    <button id="start" disabled>Start listening</button>
+    <p class="muted" id="micMsg"></p>
+    <label class="mini"><input type="checkbox" id="speakWarn"><span data-i18n="speakWarn">Speak warnings aloud (use earphones)</span></label>
+  </div>
+
+  <div class="limit" id="limit"><strong>Please note:</strong> this app cannot listen to a normal phone call by itself. It only hears the call when you put it on <strong>speakerphone</strong>.</div>
+
+  <section class="heard">
+    <p class="muted" id="aiBadge"></p>
+    <h2 data-i18n="heard">What was heard</h2>
+    <div id="transcript">Nothing yet.</div>
+    <p class="muted" id="langBadge"></p>
+    <ul id="signals"></ul>
+  </section>
+
+  <section class="ask">
+    <h2 data-i18n="askH">Ask a question</h2>
+    <div class="row">
+      <button data-q="callback" data-i18n="q1">Is it safe to call back?</button>
+      <button data-q="did" data-i18n="q2">I already shared something</button>
+      <button id="askVoice" data-i18n="askVoice">Ask by voice</button>
+      <button id="readAloud" data-i18n="readAloud">Read aloud</button>
+    </div>
+    <p id="answer"></p>
+    <div class="row"><button id="notify" data-i18n="notify">Tell someone I trust</button></div>
+  </section>
+
+  <details class="fold">
+    <summary data-i18n="afterH">After the call</summary>
+    <p class="muted" data-i18n="afterP">Paste what was said, or upload a voice note.</p>
+    <textarea id="paste" placeholder="Paste the conversation text here"></textarea>
+    <div class="row"><button id="check" data-i18n="check">Check this text</button><button id="uploadBtn" data-i18n="upload">Upload voice note</button></div>
+    <input type="file" id="file" accept="audio/*" hidden>
+    <p class="muted" id="uploadMsg"></p>
+  </details>
+
+  <details class="fold" open>
+    <summary data-i18n="demoH">Try a sample call</summary>
+    <p class="muted" data-i18n="demoP">For testing. Plays a fake call line by line.</p>
+    <div class="row">
+      <button class="chip" data-demo="hinglish" data-i18n="d1">Fake bank call (Hinglish)</button>
+      <button class="chip" data-demo="gujarati" data-i18n="d2">Fake police call (Gujarati)</button>
+      <button class="chip" data-demo="genuine" data-i18n="d3">Normal call</button>
+    </div>
+  </details>
+</main>
+<script src="engine.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const ICONS = { idle:'🎧', none:'🟢', suspicious:'⚠️', scam:'🛑', unclear:'🔇' };
+const LOCALE = { hi:'hi-IN', gu:'gu-IN', en:'en-IN' };
+const DEMOS = {
+  hinglish: ['Hello sir, main SBI bank se bol raha hoon.', 'Aapka KYC expire ho gaya hai, aapka account block ho jayega.', 'Abhi turant mujhe apna OTP bata dijiye.', 'Phone mat kaatna, kisi ko mat batana.'],
+  gujarati: ['નમસ્તે, હું સાયબર પોલીસ અધિકારી બોલું છું.', 'તમારા નામે વોરંટ નીકળ્યું છે, ધરપકડ થશે.', 'ફોન કાપતા નહીં, ડિજિટલ એરેસ્ટ ચાલુ છે.', 'હમણાં જ સેફ એકાઉન્ટમાં પૈસા ટ્રાન્સફર કરો.'],
+  genuine: ['Hello, this is Priya from the dentist clinic.', 'We wanted to confirm your appointment on Thursday at four.', 'Please let us know if the time works for you.']
+};
+const ANSWERS = {
+  callback: { en:'Not on the number that called you. Hang up, then call the organisation using the number on your card, bill or official website.', hi:'जिस नंबर से फोन आया उस पर नहीं। फोन काटें, फिर कार्ड, बिल या आधिकारिक वेबसाइट के नंबर पर खुद फोन करें।', gu:'જે નંબર પરથી ફોન આવ્યો તેના પર નહીં. ફોન કાપો, પછી કાર્ડ, બિલ કે સત્તાવાર વેબસાઇટના નંબર પર જાતે ફોન કરો.' },
+  did: { en:'Call your bank now on the number on your card and ask them to block the card or account. Then call 1930, the national cyber fraud helpline.', hi:'अभी अपने कार्ड पर छपे नंबर से बैंक को फोन करके कार्ड या खाता ब्लॉक करवाएं। फिर साइबर फ्रॉड हेल्पलाइन 1930 पर फोन करें।', gu:'હમણાં જ કાર્ડ પરના નંબરથી બેંકને ફોન કરી કાર્ડ કે ખાતું બ્લોક કરાવો. પછી સાયબર ફ્રોડ હેલ્પલાઇન 1930 પર ફોન કરો.' }
+};
+let transcript = '', rec = null, listening = false, lastLevel = 'idle', timers = [];
+
+const lang = () => $('lang').value;
+const guard = () => { if (!$('consent').checked) { $('micMsg').textContent = T('tick'); return false; } return true; };
+$('consent').onchange = () => { $('start').disabled = !$('consent').checked; $('micMsg').textContent = ''; };
+
+function render(result) {
+  const s = $('status'); s.className = result.level;
+  $('icon').textContent = ICONS[result.level];
+  $('headline').textContent = result.headline; $('action').textContent = result.action;
+  const list = $('signals'); list.innerHTML = '';
+  const add = (items, tag, color) => items.forEach((sig) => {
+    const li = document.createElement('li');
+    li.innerHTML = '<span class="tag" style="color:' + color + '">' + tag + '</span>' + sig.label + '<q></q>';
+    li.querySelector('q').textContent = '“' + sig.quote + '”'; list.appendChild(li);
+  });
+  add(result.confirmed, 'Scam tactic', 'var(--bad)'); add(result.uncertain, 'Not certain', 'var(--warn)');
+  if (result.level !== lastLevel && (result.level === 'scam' || result.level === 'suspicious')) {
+    if (navigator.vibrate) navigator.vibrate([300, 150, 300]);
+    if ($('speakWarn').checked) speak(result.headline + '. ' + result.action);
+  }
+  lastLevel = result.level;
+}
+function update(text) {
+  transcript = text; $('transcript').textContent = text || T('nothing');
+  const r = ScamEngine.analyze(text, lang()); render(r); showLangs(r);
+  clearTimeout(aiTimer);
+  if (text.trim().split(/\s+/).length >= 6) aiTimer = setTimeout(() => aiCheck(text), 2500);
+}
+let aiTimer = null;
+const LANG_NAME = { hi: 'हिन्दी', gu: 'ગુજરાતી', en: 'English' };
+const AI_TXT = {
+  off:     { en: 'Checking with rules only (AI check is off).', hi: 'सिर्फ नियमों से जाँच (AI जाँच बंद है)।', gu: 'ફક્ત નિયમોથી તપાસ (AI તપાસ બંધ છે).' },
+  used:    { en: 'Rules and AI second opinion both checked this.', hi: 'नियमों और AI दोनों ने जाँचा।', gu: 'નિયમો અને AI બંનેએ તપાસ્યું.' },
+  skipped: { en: 'Rules already found a scam.', hi: 'नियमों ने पहले ही धोखाधड़ी पहचान ली।', gu: 'નિયમોએ પહેલેથી છેતરપિંડી ઓળખી.' },
+  error:   { en: 'AI check had a problem; rules result shown.', hi: 'AI जाँच में समस्या आई; नियमों का नतीजा दिखाया गया।', gu: 'AI તપાસમાં સમસ્યા આવી; નિયમોનું પરિણામ બતાવ્યું.' }
+};
+function showLangs(r) { $('langBadge').textContent = r.languages && r.languages.length ? r.languages.map((l) => LANG_NAME[l]).join(' + ') : ''; }
+async function aiCheck(text) {
+  try {
+    const res = await fetch('/api/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, lang: lang() }) });
+    const r = await res.json();
+    $('aiBadge').textContent = (AI_TXT[r.ai.status] || AI_TXT.off)[lang()];
+    if (text === transcript && r.ai.status === 'used' && ScamEngine.SEVERITY[r.level] > ScamEngine.SEVERITY[lastLevel]) render(r);
+  } catch (_) {}
+}
+
+function startLive() {
+  if (!guard()) return;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { $('micMsg').textContent = 'This browser cannot listen live. Use Chrome, or try the sample call and the paste box below.'; return; }
+  rec = new SR(); rec.lang = LOCALE[lang()]; rec.continuous = true; rec.interimResults = true;
+  let finalText = '';
+  rec.onresult = (e) => {
+    let interim = '', lowConf = false;
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const r = e.results[i];
+      if (r.isFinal) { finalText += r[0].transcript + '. '; if (r[0].confidence && r[0].confidence < 0.5) lowConf = true; }
+      else interim += r[0].transcript;
+    }
+    update(finalText + interim);
+    if (lowConf && lastLevel === 'none') $('micMsg').textContent = 'Some words were unclear. Please speak closer to the phone or say it again.';
+  };
+  rec.onerror = (e) => { $('micMsg').textContent = e.error === 'not-allowed' ? 'Microphone is blocked. Allow it in your browser settings.' : 'Listening problem: ' + e.error; stopLive(); };
+  rec.onend = () => { if (listening) { try { rec.start(); } catch (_) {} } };
+  listening = true; rec.start(); $('start').textContent = T('stop'); $('start').classList.add('live');
+  $('micMsg').textContent = 'Listening. Keep the call on speakerphone.';
+}
+function stopLive() {
+  listening = false; if (rec) { try { rec.stop(); } catch (_) {} }
+  $('start').textContent = T('start'); $('start').classList.remove('live');
+}
+$('start').onclick = () => (listening ? stopLive() : startLive());
+
+$('check').onclick = async () => {
+  if (!guard()) return;
+  const text = $('paste').value;
+  try { // same engine on the server, so the API and the UI always agree
+    const r = await fetch('/api/analyze', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ text, lang: lang() }) });
+    const out = await r.json(); transcript = text; $('transcript').textContent = text;
+    render(out); showLangs(out); $('aiBadge').textContent = (AI_TXT[out.ai.status] || AI_TXT.off)[lang()];
+  } catch (_) { update(text); }
+};
+$('uploadBtn').onclick = () => $('file').click();
+$('file').onchange = async () => {
+  if (!guard()) { $('file').value = ''; return; }
+  const fd = new FormData(); fd.append('audio', $('file').files[0]);
+  const r = await fetch('/api/transcribe', { method:'POST', body: fd });
+  const out = await r.json();
+  $('uploadMsg').textContent = out.message || 'Done.';
+};
+
+document.querySelectorAll('[data-demo]').forEach((b) => b.onclick = () => {
+  if (!guard()) return; timers.forEach(clearTimeout); timers = []; let acc = '';
+  DEMOS[b.dataset.demo].forEach((line, i) => timers.push(setTimeout(() => { acc += line + ' '; update(acc); }, i * 1800)));
+});
+document.querySelectorAll('[data-q]').forEach((b) => b.onclick = () => { $('answer').textContent = ANSWERS[b.dataset.q][lang()]; });
+
+$('notify').onclick = () => {
+  const r = ScamEngine.analyze(transcript, lang());
+  const msg = 'ScamGuard alert: I may have received a scam call. Level: ' + r.level + '. Please call me.';
+  if (!confirm('Send this message to someone you trust?\n\n' + msg)) return; // permission, every time
+  const number = prompt('Their phone number (optional)') || '';
+  window.location.href = 'sms:' + encodeURIComponent(number) + '?body=' + encodeURIComponent(msg);
+};
+$('lang').onchange = () => { document.documentElement.lang = lang(); applyLang(); if (transcript) update(transcript); };
+
+/* ---------- Languages: UI text, speech out, voice questions ---------- */
+const UI = {
+ en:{title:'Is this call a scam?',sub:'Put the call on speakerphone, then press Start. Hindi, Gujarati and English work.',
+  limit:"<strong>Please note:</strong> this app cannot listen to a normal phone call by itself. It only hears the call when you put it on <strong>speakerphone</strong> and the phone's microphone picks it up.",
+  consent:'I agree to let this app listen to and analyse the audio I choose. Nothing is saved.',langLabel:'Language',start:'Start listening',stop:'Stop listening',
+  idleHead:'Ready when you are',idleAct:'Agree above, then press Start.',heard:'What was heard',nothing:'Nothing yet.',askH:'Ask a question',
+  q1:'Is it safe to call back?',q2:'I already shared something',askVoice:'Ask by voice',readAloud:'Read aloud',notify:'Tell someone I trust',
+  afterH:'After the call',afterP:'Paste what was said, or upload a voice note.',ph:'Paste the conversation text here',check:'Check this text',upload:'Upload voice note',
+  demoH:'Try a sample call',demoP:'For testing. Plays a fake call line by line.',d1:'Fake bank call (Hinglish)',d2:'Fake police call (Gujarati)',d3:'Normal call',
+  speakWarn:'Speak warnings aloud (use earphones)',tick:'Please tick the box above first.',listenQ:'Listening for your question…',noMatch:'I did not catch that. Please tap a question or try again.',noVoice:'This phone has no voice for this language. Read the text on screen.'},
+ hi:{title:'क्या यह कॉल धोखाधड़ी है?',sub:'कॉल को स्पीकर पर रखें, फिर शुरू दबाएं। हिन्दी, गुजराती और अंग्रेज़ी चलती हैं।',
+  limit:'<strong>ध्यान दें:</strong> यह ऐप सामान्य फोन कॉल को अपने आप नहीं सुन सकता। यह तभी सुनता है जब आप कॉल <strong>स्पीकर</strong> पर रखें और फोन का माइक्रोफोन उसे पकड़े।',
+  consent:'मैं सहमत हूँ कि यह ऐप मेरे चुने हुए ऑडियो को सुने और जाँचे। कुछ भी सेव नहीं होता।',langLabel:'भाषा',start:'सुनना शुरू करें',stop:'सुनना बंद करें',
+  idleHead:'आप तैयार हों तो शुरू करें',idleAct:'ऊपर सहमति दें, फिर शुरू दबाएं।',heard:'क्या सुना गया',nothing:'अभी कुछ नहीं।',askH:'सवाल पूछें',
+  q1:'क्या वापस फोन करना सुरक्षित है?',q2:'मैं कुछ बता चुका/चुकी हूँ',askVoice:'बोलकर पूछें',readAloud:'पढ़कर सुनाएं',notify:'किसी भरोसेमंद को बताएं',
+  afterH:'कॉल के बाद',afterP:'जो कहा गया वह पेस्ट करें, या वॉइस नोट अपलोड करें।',ph:'बातचीत का टेक्स्ट यहाँ पेस्ट करें',check:'यह टेक्स्ट जाँचें',upload:'वॉइस नोट अपलोड करें',
+  demoH:'नमूना कॉल आज़माएं',demoP:'जाँच के लिए। एक नकली कॉल पंक्ति दर पंक्ति चलती है।',d1:'नकली बैंक कॉल (हिंग्लिश)',d2:'नकली पुलिस कॉल (गुजराती)',d3:'सामान्य कॉल',
+  speakWarn:'चेतावनी बोलकर सुनाएं (ईयरफोन लगाएं)',tick:'पहले ऊपर का बॉक्स टिक करें।',listenQ:'आपका सवाल सुन रहा हूँ…',noMatch:'समझ नहीं आया। कृपया कोई सवाल दबाएं या दोबारा बोलें।',noVoice:'इस फोन में इस भाषा की आवाज़ नहीं है। स्क्रीन पर पढ़ें।'},
+ gu:{title:'શું આ કૉલ છેતરપિંડી છે?',sub:'કૉલ સ્પીકર પર રાખો, પછી શરૂ દબાવો. હિન્દી, ગુજરાતી અને અંગ્રેજી ચાલે છે.',
+  limit:'<strong>ધ્યાન આપો:</strong> આ એપ સામાન્ય ફોન કૉલને જાતે સાંભળી શકતી નથી. જ્યારે તમે કૉલ <strong>સ્પીકર</strong> પર રાખો અને ફોનનો માઇક્રોફોન તેને પકડે ત્યારે જ તે સાંભળે છે.',
+  consent:'હું સંમત છું કે આ એપ હું પસંદ કરેલા ઓડિયોને સાંભળે અને તપાસે. કંઈ સેવ થતું નથી.',langLabel:'ભાષા',start:'સાંભળવાનું શરૂ કરો',stop:'સાંભળવાનું બંધ કરો',
+  idleHead:'તમે તૈયાર હો ત્યારે શરૂ કરો',idleAct:'ઉપર સંમતિ આપો, પછી શરૂ દબાવો.',heard:'શું સંભળાયું',nothing:'હજુ કંઈ નહીં.',askH:'પ્રશ્ન પૂછો',
+  q1:'શું પાછો ફોન કરવો સલામત છે?',q2:'મેં કંઈક આપી દીધું છે',askVoice:'બોલીને પૂછો',readAloud:'વાંચી સંભળાવો',notify:'વિશ્વાસુ વ્યક્તિને જણાવો',
+  afterH:'કૉલ પછી',afterP:'જે કહેવાયું તે પેસ્ટ કરો, અથવા વૉઇસ નોટ અપલોડ કરો.',ph:'વાતચીતનું લખાણ અહીં પેસ્ટ કરો',check:'આ લખાણ તપાસો',upload:'વૉઇસ નોટ અપલોડ કરો',
+  demoH:'નમૂનો કૉલ અજમાવો',demoP:'ચકાસણી માટે. નકલી કૉલ લીટી દર લીટી ચાલે છે.',d1:'નકલી બેંક કૉલ (હિંગ્લિશ)',d2:'નકલી પોલીસ કૉલ (ગુજરાતી)',d3:'સામાન્ય કૉલ',
+  speakWarn:'ચેતવણી બોલીને સંભળાવો (ઇયરફોન લગાવો)',tick:'પહેલાં ઉપરનું બૉક્સ ટિક કરો.',listenQ:'તમારો પ્રશ્ન સાંભળું છું…',noMatch:'સમજાયું નહીં. કૃપા કરીને પ્રશ્ન દબાવો અથવા ફરી બોલો.',noVoice:'આ ફોનમાં આ ભાષાનો અવાજ નથી. સ્ક્રીન પર વાંચો.'}
+};
+const T = (k) => (UI[lang()] || UI.en)[k];
+const INTENT = {
+  callback: /call ?back|safe to call|वापस|दोबारा फोन|પાછ|ફરી ફોન/i,
+  did: /already|shared|gave|sent|बता (दिया|चुका|चुकी)|दे दिया|भेज दिया|शेयर कर|આપી દીધ|કહી દીધ|મોકલી દીધ|શેર કર/i
+};
+function applyLang() {
+  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = T(el.dataset.i18n); });
+  $('title').textContent = T('title'); $('sub').textContent = T('sub'); $('limit').innerHTML = T('limit');
+  $('consentText').textContent = T('consent'); $('paste').placeholder = T('ph');
+  $('start').textContent = listening ? T('stop') : T('start');
+  if (!transcript) { $('headline').textContent = T('idleHead'); $('action').textContent = T('idleAct'); $('transcript').textContent = T('nothing'); }
+}
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(text); u.lang = LOCALE[lang()];
+  const has = speechSynthesis.getVoices().some((v) => v.lang.replace('_', '-').startsWith(u.lang.slice(0, 2)));
+  if (!has && speechSynthesis.getVoices().length) { $('answer').textContent += ' (' + T('noVoice') + ')'; return; }
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+function showAnswer(key) { const a = ANSWERS[key][lang()]; $('answer').textContent = a; speak(a); }
+document.querySelectorAll('[data-q]').forEach((b) => b.onclick = () => showAnswer(b.dataset.q));
+$('readAloud').onclick = () => { const r = ScamEngine.analyze(transcript, lang()); speak(r.headline + '. ' + r.action); };
+$('askVoice').onclick = () => {
+  if (!guard()) return;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { $('answer').textContent = T('noMatch'); return; }
+  const q = new SR(); q.lang = LOCALE[lang()]; q.interimResults = false; $('answer').textContent = T('listenQ');
+  q.onresult = (e) => {
+    const said = e.results[0][0].transcript;
+    const key = INTENT.did.test(said) ? 'did' : INTENT.callback.test(said) ? 'callback' : null;
+    key ? showAnswer(key) : ($('answer').textContent = T('noMatch'));
+  };
+  q.onerror = () => { $('answer').textContent = T('noMatch'); };
+  q.start();
+};
+if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
+applyLang();
+
+/* language buttons drive the hidden select, so the existing logic keeps working */
+document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
+  $('lang').value = b.dataset.l; $('lang').dispatchEvent(new Event('change'));
+  document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+}));
+</script>
+</body>
+</html>

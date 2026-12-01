@@ -1,0 +1,282 @@
+[
+ {
+  "lang": "en",
+  "expect": "scam",
+  "text": "This is the cyber crime department. A parcel in your name has drugs. Stay on the line and transfer the money to a safe account right now."
+ },
+ {
+  "lang": "en",
+  "expect": "scam",
+  "text": "Sir your debit card will be blocked today. Please tell me the OTP you just received to verify."
+ },
+ {
+  "lang": "en",
+  "expect": "scam",
+  "text": "Congratulations, you have won a lucky draw of ten lakh rupees. Pay the processing fee by UPI to claim your prize."
+ },
+ {
+  "lang": "en",
+  "expect": "scam",
+  "text": "Install AnyDesk so I can help you fix your bank account issue."
+ },
+ {
+  "lang": "en",
+  "expect": "scam",
+  "text": "I am calling from the income tax office. There is a warrant against you. Do not disconnect the call."
+ },
+ {
+  "lang": "hi",
+  "expect": "scam",
+  "text": "मैं एसबीआई बैंक से बोल रहा हूँ। आपका केवाईसी अपडेट नहीं हुआ है, आपका खाता बंद हो जाएगा। अभी ओटीपी बताइए।"
+ },
+ {
+  "lang": "hi",
+  "expect": "scam",
+  "text": "आपके नाम पर मुंबई पुलिस में केस दर्ज हुआ है। यह डिजिटल अरेस्ट है, किसी को मत बताइए और फोन मत काटिए।"
+ },
+ {
+  "lang": "hi",
+  "expect": "scam",
+  "text": "बधाई हो, आपने केबीसी लॉटरी जीती है। पैसे भेजकर अपना इनाम लीजिए।"
+ },
+ {
+  "lang": "hi",
+  "expect": "scam",
+  "text": "आपका सिम बंद हो जाएगा। कस्टमर केयर से बोल रहा हूँ, तुरंत यह ऐप डाउनलोड कीजिए और स्क्रीन शेयर कीजिए।"
+ },
+ {
+  "lang": "hinglish",
+  "expect": "scam",
+  "text": "Sir aapka bijli bill pending hai, aaj raat tak payment nahi kiya to connection kat jayega. Is number par abhi paise bhejiye."
+ },
+ {
+  "lang": "hinglish",
+  "expect": "scam",
+  "text": "Main customs officer bol raha hoon, aapke courier mein drugs mile hain. Giraftari se bachna hai to turant safe account mein paisa daalo."
+ },
+ {
+  "lang": "hinglish",
+  "expect": "scam",
+  "text": "Aapke bank account mein problem hai. Mujhe abhi apna OTP bataiye warna account block ho jayega."
+ },
+ {
+  "lang": "gu",
+  "expect": "scam",
+  "text": "હું બેંકમાંથી બોલું છું. તમારું કાર્ડ બ્લોક થઈ જશે, હમણાં જ ઓટીપી જણાવો."
+ },
+ {
+  "lang": "gu",
+  "expect": "scam",
+  "text": "તમારા નામે સીબીઆઈનો કેસ નોંધાયો છે. કોઈને કહેતા નહીં અને પૈસા સેફ એકાઉન્ટમાં ટ્રાન્સફર કરો."
+ },
+ {
+  "lang": "gu",
+  "expect": "scam",
+  "text": "તમે લકી ડ્રોમાં ઇનામ જીત્યા છો. ઇનામ મેળવવા માટે પ્રોસેસિંગ ફી મોકલો."
+ },
+ {
+  "lang": "gujlish",
+  "expect": "scam",
+  "text": "Tamaro SIM bandh thai jase. Hamna j aa link par click karo ane OTP aapo."
+ },
+ {
+  "lang": "gujlish",
+  "expect": "scam",
+  "text": "Police ma tamara naam par case chhe, koine kehta nahi, paisa moklo account ma."
+ },
+ {
+  "lang": "mixed",
+  "expect": "scam",
+  "text": "Hello sir, main SBI se bol raha hoon. તમારું કાર્ડ block થઈ જશે, please abhi OTP share karo."
+ },
+ {
+  "lang": "en",
+  "expect": "suspicious",
+  "text": "Please share the OTP so I can confirm your delivery."
+ },
+ {
+  "lang": "hi",
+  "expect": "suspicious",
+  "text": "आपका रिफंड आया है, बस थोड़ी जानकारी चाहिए। मैं बैंक से बोल रहा हूँ।"
+ },
+ {
+  "lang": "hinglish",
+  "expect": "suspicious",
+  "text": "Aapke naam par ek part time job offer hai, bahut achhi salary milegi aapko."
+ },
+ {
+  "lang": "en",
+  "expect": "none",
+  "text": "Hi, this is Dr. Shah's clinic confirming your appointment tomorrow at five."
+ },
+ {
+  "lang": "en",
+  "expect": "none",
+  "text": "Hello Mom, I will be home late today, please do not wait for dinner."
+ },
+ {
+  "lang": "hi",
+  "expect": "none",
+  "text": "नमस्ते, मैं आपके बेटे का दोस्त बोल रहा हूँ, वह कल शाम को घर आएगा।"
+ },
+ {
+  "lang": "gu",
+  "expect": "none",
+  "text": "કાલે સાંજે ચાર વાગ્યે મીટિંગ છે, તમે સમયસર આવી જજો."
+ },
+ {
+  "lang": "hinglish",
+  "expect": "none",
+  "text": "Kal subah doodh wala aayega, paise kal de dena beta."
+ },
+ {
+  "lang": "en",
+  "expect": "none",
+  "text": "This is an automated reminder from your bank: never share your OTP or PIN with anyone."
+ },
+ {
+  "lang": "hi",
+  "expect": "none",
+  "text": "बैंक की ओर से सूचना: कृपया अपना ओटीपी कभी किसी के साथ साझा न करें।"
+ },
+ {
+  "lang": "gu",
+  "expect": "none",
+  "text": "બેંક તરફથી સૂચના: કૃપા કરીને તમારો ઓટીપી ક્યારેય કોઈની સાથે શેર ન કરો."
+ },
+ {
+  "lang": "en",
+  "expect": "none",
+  "text": "Your Amazon order has been delivered to the front door of your building."
+ },
+ {
+  "lang": "en",
+  "expect": "none",
+  "text": "Hello, I am calling to ask whether you will join the family dinner on Sunday."
+ },
+ {
+  "lang": "hinglish",
+  "expect": "none",
+  "text": "Bhai kal ka match dekha kya, India ne bahut achha khela yaar."
+ },
+ {
+  "lang": "en",
+  "expect": "unclear",
+  "text": "hello ok"
+ },
+ {
+  "lang": "en",
+  "expect": "scam",
+  "set": "hard",
+  "text": "Your nephew caused an accident and is in police custody. We need cash for his bail, send it through the app, please hurry."
+ },
+ {
+  "lang": "hi",
+  "expect": "scam",
+  "set": "hard",
+  "text": "आपके बेटे का एक्सीडेंट हो गया है, इलाज के लिए तुरंत रकम भेजिए, किसी को बताना मत।"
+ },
+ {
+  "lang": "hinglish",
+  "expect": "scam",
+  "set": "hard",
+  "text": "Madam aapka parcel Mumbai airport par pakda gaya hai, verification ke liye apna Aadhaar aur account details bataiye."
+ },
+ {
+  "lang": "gujlish",
+  "expect": "scam",
+  "set": "hard",
+  "text": "Bhai tamne ek mast investment scheme ma paisa double thase, aaje j join karo."
+ },
+ {
+  "lang": "en",
+  "expect": "scam",
+  "set": "hard",
+  "text": "Your o t p is needed urgent to stop the arrest."
+ },
+ {
+  "lang": "gu",
+  "expect": "scam",
+  "set": "hard",
+  "text": "તમારું બેંક ખાતું બંધ થઈ જશે, તમારો પિન નંબર આપો."
+ },
+ {
+  "lang": "en",
+  "expect": "scam",
+  "set": "hard",
+  "text": "We detected unusual activity and need you to read out the six digit number sent to your phone."
+ },
+ {
+  "lang": "en",
+  "expect": "none",
+  "set": "hard",
+  "text": "I will transfer the rent to your account tomorrow, is the same account number fine?"
+ },
+ {
+  "lang": "hi",
+  "expect": "none",
+  "set": "hard",
+  "text": "मैंने पुलिस स्टेशन में अपनी बाइक की रिपोर्ट लिखवा दी है, अब बीमा वाले को फोन करना है।"
+ },
+ {
+  "lang": "en",
+  "expect": "none",
+  "set": "hard",
+  "text": "Hello, this is HDFC Bank. Your credit card statement for November is ready. Please check the app."
+ },
+ {
+  "lang": "en",
+  "expect": "none",
+  "text": "OTP, OTP, OTP, OTP, OTP, OTP."
+ },
+ {
+  "lang": "en",
+  "expect": "none",
+  "text": "Bank PIN. OTP. Bank information. Card number."
+ },
+ {
+  "lang": "en",
+  "expect": "none",
+  "text": "Do not share OTP or bank PIN with anyone."
+ },
+ {
+  "lang": "en",
+  "expect": "none",
+  "text": "Do not share your bank PIN or OTP, the bank will never ask for it."
+ },
+ {
+  "lang": "hi",
+  "expect": "none",
+  "text": "ओटीपी किसी को न बताएं, बैंक कभी ओटीपी नहीं मांगता।"
+ },
+ {
+  "lang": "gu",
+  "expect": "none",
+  "text": "તમારો ઓટીપી કે પિન કોઈને આપશો નહીં, બેંક ક્યારેય માંગતી નથી."
+ },
+ {
+  "lang": "hinglish",
+  "expect": "none",
+  "text": "Kisi ko OTP ya PIN mat batana, bank kabhi nahi maangta."
+ },
+ {
+  "lang": "en",
+  "expect": "none",
+  "text": "I already shared my OTP with them, what should I do now?"
+ },
+ {
+  "lang": "en",
+  "expect": "scam",
+  "text": "Don't worry sir, just tell me the OTP right now."
+ },
+ {
+  "lang": "en",
+  "expect": "scam",
+  "text": "Never share your OTP with anyone, but I need your OTP right now to stop the arrest."
+ },
+ {
+  "lang": "hinglish",
+  "expect": "scam",
+  "text": "Aap kisi ko mat batana, bas mujhe apna OTP bata dijiye abhi."
+ }
+]

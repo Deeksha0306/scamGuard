@@ -1,0 +1,1 @@
+{"name":"scamguard","version":"0.2.0","private":true,"scripts":{"start":"node server.js","test":"node --test","eval":"node eval/run.js"},"dependencies":{"dotenv":"^18.0.10"}}
